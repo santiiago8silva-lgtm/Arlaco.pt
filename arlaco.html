@@ -3,1167 +3,1253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARLACO – Equipamentos para a Indústria do Betão</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<title>ARLACO – Equipamentos para Betão</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0f1f3d;
-    --navy-mid: #1a3060;
-    --navy-light: #243d75;
-    --gold: #d4880a;
-    --gold-light: #f0a820;
-    --gold-pale: #fdf3e0;
-    --white: #ffffff;
-    --off-white: #f5f4f0;
-    --gray-light: #eaeae6;
-    --gray-mid: #9a9a94;
-    --gray-dark: #3a3a36;
-    --text: #1c1c18;
+    --yellow: #F5C518;
+    --dark: #111214;
+    --mid: #1E2025;
+    --panel: #252830;
+    --border: #2E3138;
+    --text: #E8E9EC;
+    --muted: #8A8D96;
+    --accent: #F5C518;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: 'Barlow', sans-serif;
-    font-weight: 400;
+    background: var(--dark);
     color: var(--text);
-    background: var(--white);
     overflow-x: hidden;
   }
 
   /* ── NAV ── */
   nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: var(--navy);
-    border-bottom: 2px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 48px;
-    height: 64px;
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(17,18,20,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
   }
-
-  .nav-logo {
+  .logo {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 28px;
-    letter-spacing: 4px;
-    color: var(--white);
-    text-decoration: none;
+    font-weight: 800; font-size: 1.6rem; letter-spacing: .08em;
+    color: var(--yellow); text-decoration: none;
   }
-
-  .nav-logo span { color: var(--gold-light); }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
+  .logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
-    text-decoration: none;
-    transition: color 0.2s;
-    padding-bottom: 2px;
-    border-bottom: 2px solid transparent;
+    font-weight: 600; font-size: .85rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color .2s;
   }
-
-  .nav-links a:hover,
-  .nav-links a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
-
-  .nav-cta {
-    background: var(--gold);
-    color: var(--white) !important;
-    padding: 8px 20px !important;
-    border-bottom: none !important;
-    border-radius: 2px;
-    transition: background 0.2s !important;
+  .nav-links a:hover { color: var(--yellow); }
+  .btn-edit-nav {
+    background: var(--yellow); color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .8rem; letter-spacing: .1em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    padding: 8px 18px; border-radius: 2px;
+    transition: opacity .2s;
   }
-
-  .nav-cta:hover { background: var(--gold-light) !important; color: var(--white) !important; }
-
-  /* ── PAGE SECTIONS ── */
-  .page { display: none; }
-  .page.active { display: block; }
+  .btn-edit-nav:hover { opacity: .85; }
 
   /* ── HERO ── */
-  .hero {
-    padding-top: 64px;
+  #hero {
     min-height: 100vh;
-    background: var(--navy);
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
   }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    right: -80px; top: 50%;
-    transform: translateY(-50%);
-    width: 600px; height: 600px;
-    border: 1px solid rgba(212,136,10,0.15);
-    border-radius: 50%;
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,197,24,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,24,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    right: 20px; top: 50%;
-    transform: translateY(-50%);
-    width: 400px; height: 400px;
-    border: 1px solid rgba(212,136,10,0.1);
-    border-radius: 50%;
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(245,197,24,.12) 0%, transparent 70%);
+    pointer-events: none;
   }
-
-  .hero-content {
-    padding: 0 48px;
-    max-width: 680px;
-    position: relative;
-    z-index: 2;
-  }
-
+  .hero-content { position: relative; max-width: 780px; }
   .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(212,136,10,0.15);
-    border: 1px solid rgba(212,136,10,0.3);
-    color: var(--gold-light);
+    display: inline-block;
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 6px 16px;
-    margin-bottom: 28px;
+    font-weight: 600; font-size: .8rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--yellow);
+    border: 1px solid rgba(245,197,24,.3);
+    padding: 5px 14px; border-radius: 2px; margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(3rem, 7vw, 6rem);
+    line-height: .95; letter-spacing: -.01em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--yellow); font-style: normal; }
+  .hero-sub {
+    font-weight: 300; font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted); max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .btn-primary {
+    background: var(--yellow); color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .95rem; letter-spacing: .1em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; display: inline-block;
+    transition: transform .2s, opacity .2s;
+  }
+  .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .95rem; letter-spacing: .1em;
+    text-transform: uppercase; border: 1px solid var(--border); cursor: pointer;
+    padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; display: inline-block;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 2.4rem; color: var(--yellow);
+  }
+  .stat-label {
+    font-size: .82rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .1em; margin-top: 2px;
   }
 
-  .hero-tag::before {
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .75rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem);
+    text-transform: uppercase; line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  /* ── SERVIÇOS ── */
+  #servicos { background: var(--mid); }
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .servico-card {
+    background: var(--panel);
+    padding: 36px 32px;
+    border-left: 3px solid transparent;
+    transition: border-color .25s, background .25s;
+    cursor: default;
+  }
+  .servico-card:hover { border-color: var(--yellow); background: #2a2d36; }
+  .servico-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300; font-size: 3rem; color: rgba(245,197,24,.15);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .servico-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.15rem;
+    text-transform: uppercase; letter-spacing: .05em;
+    margin-bottom: 10px;
+  }
+  .servico-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── SOBRE ── */
+  #sobre { display: flex; align-items: center; gap: 80px; }
+  .sobre-text { flex: 1; }
+  .sobre-img {
+    flex: 1; min-height: 400px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .sobre-img::after {
     content: '';
-    width: 6px; height: 6px;
-    background: var(--gold-light);
-    border-radius: 50%;
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(245,197,24,.08) 0%, transparent 60%);
   }
-
-  .hero h1 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.0;
-    color: var(--white);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+  .sobre-icon {
+    font-size: 5rem; opacity: .3;
+  }
+  .sobre-body {
+    font-size: 1rem; line-height: 1.8; color: var(--muted);
     margin-bottom: 24px;
   }
 
-  .hero h1 em {
-    font-style: normal;
-    color: var(--gold-light);
+  /* ── CONTACTOS ── */
+  #contactos { background: var(--mid); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(245,197,24,.1);
+    border: 1px solid rgba(245,197,24,.2);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--yellow); margin-bottom: 4px;
+  }
+  .contact-value { font-size: .95rem; color: var(--text); line-height: 1.5; }
+  .contact-value a { color: var(--text); text-decoration: none; }
+  .contact-value a:hover { color: var(--yellow); }
+
+  /* FORM */
+  .contact-form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 40px;
+  }
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+    text-transform: uppercase; letter-spacing: .08em;
+    margin-bottom: 28px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
     display: block;
-  }
-
-  .hero p {
-    font-size: 17px;
-    font-weight: 300;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.7;
-    max-width: 500px;
-    margin-bottom: 40px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-  }
-
-  .btn-primary {
-    background: var(--gold);
-    color: var(--white);
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 14px 32px;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    text-decoration: none;
-    display: inline-block;
+    font-size: .75rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 8px;
   }
-
-  .btn-primary:hover { background: var(--gold-light); }
-  .btn-primary:active { transform: scale(0.98); }
-
-  .btn-outline {
-    background: transparent;
-    color: rgba(255,255,255,0.75);
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: .92rem;
+    padding: 12px 16px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--dark); }
+  .btn-submit {
+    width: 100%;
+    background: var(--yellow); color: var(--dark);
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 13px 32px;
-    border: 1px solid rgba(255,255,255,0.3);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    text-decoration: none;
-    display: inline-block;
+    font-weight: 700; font-size: 1rem; letter-spacing: .12em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    padding: 16px; border-radius: 2px;
+    transition: opacity .2s;
   }
-
-  .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
-
-  .hero-stats {
-    position: absolute;
-    bottom: 48px;
-    left: 48px;
-    right: 48px;
-    display: flex;
-    gap: 48px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 32px;
-  }
-
-  .stat-item {}
-
-  .stat-num {
+  .btn-submit:hover { opacity: .88; }
+  .form-success {
+    display: none;
+    background: rgba(245,197,24,.1);
+    border: 1px solid rgba(245,197,24,.3);
+    border-radius: 2px; padding: 16px;
+    text-align: center; color: var(--yellow);
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 36px;
-    color: var(--gold-light);
-  }
-
-  .stat-label {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.5px;
-    margin-top: 2px;
-  }
-
-  /* ── SECTION SHARED ── */
-  section {
-    padding: 96px 48px;
-  }
-
-  .section-header {
-    margin-bottom: 56px;
-  }
-
-  .section-tag {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.05;
-    text-transform: uppercase;
-    color: var(--navy);
-  }
-
-  .section-title em { font-style: normal; color: var(--gold); }
-
-  .section-desc {
-    font-size: 16px;
-    font-weight: 300;
-    color: var(--gray-mid);
-    line-height: 1.7;
-    max-width: 520px;
+    font-size: 1rem; letter-spacing: .1em;
     margin-top: 16px;
   }
 
-  /* ── SERVICES ── */
-  #servicos { background: var(--off-white); }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--gray-light);
-    border: 2px solid var(--gray-light);
-  }
-
-  .service-card {
-    background: var(--white);
-    padding: 36px 32px;
-    cursor: default;
-    transition: background 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .service-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    height: 3px;
-    width: 0;
-    background: var(--gold);
-    transition: width 0.3s ease;
-  }
-
-  .service-card:hover { background: var(--navy); }
-  .service-card:hover::after { width: 100%; }
-  .service-card:hover .service-num { color: rgba(255,255,255,0.15); }
-  .service-card:hover .service-name { color: var(--white); }
-  .service-card:hover .service-desc { color: rgba(255,255,255,0.5); }
-  .service-card:hover .service-icon { background: rgba(212,136,10,0.2); }
-  .service-card:hover .service-icon svg { stroke: var(--gold-light); }
-
-  .service-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 48px;
-    color: var(--gray-light);
-    line-height: 1;
-    margin-bottom: 20px;
-    transition: color 0.2s;
-  }
-
-  .service-icon {
-    width: 44px; height: 44px;
-    background: var(--off-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-    transition: background 0.2s;
-  }
-
-  .service-icon svg {
-    width: 20px; height: 20px;
-    stroke: var(--navy-light);
-    fill: none;
-    stroke-width: 1.5;
-    transition: stroke 0.2s;
-  }
-
-  .service-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 20px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--navy);
-    margin-bottom: 10px;
-    transition: color 0.2s;
-  }
-
-  .service-desc {
-    font-size: 14px;
-    font-weight: 300;
-    color: var(--gray-mid);
-    line-height: 1.6;
-    transition: color 0.2s;
-  }
-
-  /* ── ABOUT ── */
-  #sobre { background: var(--white); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .about-visual {
-    background: var(--navy);
-    aspect-ratio: 4/3;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .about-visual::before {
-    content: 'ARLACO';
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 80px;
-    letter-spacing: 12px;
-    color: rgba(255,255,255,0.04);
-    position: absolute;
-  }
-
-  .about-year {
-    position: absolute;
-    bottom: 24px;
-    right: 24px;
-    background: var(--gold);
-    padding: 12px 20px;
-  }
-
-  .about-year strong {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 32px;
-    color: var(--white);
-    display: block;
-    line-height: 1;
-  }
-
-  .about-year span {
-    font-size: 11px;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .about-lines {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-  }
-
-  .about-lines svg {
-    width: 100%; height: 100%;
-    opacity: 0.06;
-  }
-
-  .about-text p {
-    font-size: 16px;
-    font-weight: 300;
-    color: var(--gray-dark);
-    line-height: 1.8;
-    margin-bottom: 20px;
-  }
-
-  .about-highlights {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 36px;
-  }
-
-  .highlight {
-    border-left: 3px solid var(--gold);
-    padding: 12px 16px;
-    background: var(--off-white);
-  }
-
-  .highlight strong {
-    display: block;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    color: var(--navy);
-  }
-
-  .highlight span {
-    font-size: 12px;
-    color: var(--gray-mid);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  /* ── CONTACT ── */
-  #contactos { background: var(--navy); }
-
-  #contactos .section-title { color: var(--white); }
-  #contactos .section-desc { color: rgba(255,255,255,0.45); }
-  #contactos .section-tag { color: var(--gold-light); }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-  }
-
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  .contact-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .contact-icon {
-    width: 40px; height: 40px;
-    background: rgba(212,136,10,0.15);
-    border: 1px solid rgba(212,136,10,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .contact-icon svg {
-    width: 18px; height: 18px;
-    stroke: var(--gold-light);
-    fill: none;
-    stroke-width: 1.5;
-  }
-
-  .contact-item-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 4px;
-  }
-
-  .contact-item-value {
-    font-size: 15px;
-    font-weight: 300;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.5;
-  }
-
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .form-group label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-  }
-
-  .form-group input,
-  .form-group textarea,
-  .form-group select {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    padding: 12px 16px;
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-  }
-
-  .form-group input::placeholder,
-  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
-  .form-group input:focus,
-  .form-group textarea:focus,
-  .form-group select:focus { border-color: var(--gold); }
-
-  .form-group textarea { resize: vertical; min-height: 120px; }
-
-  .form-group select option { background: var(--navy); color: var(--white); }
-
-  .form-submit {
-    background: var(--gold);
-    color: var(--white);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 14px 32px;
-    border: none;
+  /* ── SERVICO CARD CLICKABLE ── */
+  .servico-card {
     cursor: pointer;
-    transition: background 0.2s;
-    align-self: flex-start;
+    position: relative;
   }
+  .servico-card:focus { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  .servico-arrow {
+    margin-top: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .8rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--yellow);
+    opacity: 0; transform: translateX(-6px);
+    transition: opacity .25s, transform .25s;
+  }
+  .servico-card:hover .servico-arrow { opacity: 1; transform: translateX(0); }
 
-  .form-submit:hover { background: var(--gold-light); }
-
-  .form-success {
+  /* ── DETALHE SERVIÇO ── */
+  #servico-detalhe {
     display: none;
-    background: rgba(30, 100, 50, 0.2);
-    border: 1px solid rgba(80,200,100,0.3);
-    color: #7dd895;
-    padding: 16px 20px;
-    font-size: 14px;
-    font-weight: 300;
+    background: var(--dark);
+    padding: 80px 48px;
+    animation: fadeUp .35s ease;
   }
-
-  /* ── GALERIA ── */
-  #galeria { background: var(--off-white); }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--gray-light);
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-
-  .gallery-item {
-    background: var(--navy-mid);
-    aspect-ratio: 4/3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-  }
-
-  .gallery-item:nth-child(1) { grid-column: span 2; }
-
-  .gallery-placeholder {
+  .detail-back {
+    display: inline-block; margin-bottom: 40px;
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.2);
-    text-align: center;
-    padding: 20px;
+    font-weight: 600; font-size: .85rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+    cursor: pointer; transition: color .2s;
   }
-
-  .gallery-overlay {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    background: linear-gradient(transparent, rgba(15,31,61,0.85));
-    padding: 20px 16px 16px;
-    transform: translateY(100%);
-    transition: transform 0.25s;
+  .detail-back:hover { color: var(--yellow); }
+  .detail-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
   }
-
-  .gallery-item:hover .gallery-overlay { transform: none; }
-
-  .gallery-overlay span {
+  .detail-num {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--white);
+    font-weight: 300; font-size: 5rem; line-height: 1;
+    color: rgba(245,197,24,.12); margin-bottom: 8px;
+  }
+  .detail-tabs {
+    display: flex; gap: 0; margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-tab {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .8rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 10px 20px 10px 0; margin-right: 16px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color .2s, border-color .2s;
+  }
+  .detail-tab.active { color: var(--yellow); border-color: var(--yellow); }
+  .detail-body {
+    font-size: .97rem; line-height: 1.8; color: var(--muted); margin-bottom: 20px;
+  }
+  .detail-list {
+    list-style: none; display: flex; flex-direction: column; gap: 10px;
+  }
+  .detail-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: .93rem; color: var(--text); line-height: 1.5;
+  }
+  .detail-list li::before {
+    content: '▸'; color: var(--yellow); flex-shrink: 0; margin-top: 1px;
+  }
+  .process-steps { display: flex; flex-direction: column; gap: 20px; }
+  .process-step {
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: rgba(245,197,24,.12); border: 1px solid rgba(245,197,24,.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .8rem; color: var(--yellow);
+  }
+  .step-content { flex: 1; }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .95rem; text-transform: uppercase;
+    letter-spacing: .06em; margin-bottom: 4px;
+  }
+  .step-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+  .detail-icon-box {
+    width: 100%; aspect-ratio: 1;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7rem;
+    position: relative; overflow: hidden;
+  }
+  .detail-icon-box::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(245,197,24,.07) 0%, transparent 60%);
+  }
+  .detail-facts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2px;
+  }
+  .fact-card {
+    background: var(--panel); border: none;
+    padding: 20px; text-align: center;
+  }
+  .fact-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.8rem; color: var(--yellow);
+  }
+  .fact-label {
+    font-size: .75rem; color: var(--muted); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  @media(max-width:768px){
+    .detail-layout { grid-template-columns: 1fr; gap: 40px; }
+    #servico-detalhe { padding: 64px 20px; }
   }
 
   /* ── FOOTER ── */
   footer {
-    background: #080f1f;
     padding: 40px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 2px solid var(--gold);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
   }
-
   .footer-logo {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 24px;
-    letter-spacing: 4px;
-    color: var(--white);
+    font-weight: 800; font-size: 1.4rem; color: var(--yellow);
   }
-
-  .footer-logo span { color: var(--gold-light); }
-
-  .footer-links {
-    display: flex;
-    gap: 24px;
-    list-style: none;
-  }
-
-  .footer-links a {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .footer-links a:hover { color: var(--gold-light); }
-
+  .footer-logo span { color: var(--muted); }
   .footer-copy {
-    font-size: 12px;
-    color: rgba(255,255,255,0.2);
+    font-size: .8rem; color: var(--muted);
   }
 
-  /* ── MOBILE ── */
-  @media (max-width: 768px) {
+  /* ── EDITOR PANEL ── */
+  .editor-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(4px);
+  }
+  .editor-overlay.open { display: flex; align-items: stretch; }
+  .editor-panel {
+    width: 420px; max-width: 90vw;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    margin-left: auto;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    animation: slideIn .25s ease;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+  }
+  .editor-header {
+    padding: 24px 24px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
+  }
+  .editor-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    text-transform: uppercase; letter-spacing: .12em; color: var(--yellow);
+  }
+  .editor-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.2rem; cursor: pointer; padding: 4px;
+    transition: color .2s;
+  }
+  .editor-close:hover { color: var(--text); }
+  .editor-tabs {
+    display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .editor-tab {
+    flex: 1; padding: 12px; text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .75rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--muted);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .editor-tab.active { color: var(--yellow); border-color: var(--yellow); }
+  .editor-body {
+    flex: 1; overflow-y: auto; padding: 24px;
+  }
+  .editor-section { margin-bottom: 28px; }
+  .editor-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .editor-field { margin-bottom: 14px; }
+  .editor-field label {
+    display: block;
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .editor-field input,
+  .editor-field textarea {
+    width: 100%;
+    background: var(--dark); border: 1px solid var(--border);
+    color: var(--text); font-family: 'Barlow', sans-serif; font-size: .88rem;
+    padding: 10px 12px; border-radius: 2px; outline: none;
+    transition: border-color .2s;
+  }
+  .editor-field input:focus,
+  .editor-field textarea:focus { border-color: var(--yellow); }
+  .editor-field textarea { resize: vertical; min-height: 80px; }
+  .btn-apply {
+    width: 100%;
+    background: var(--yellow); color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .9rem; letter-spacing: .12em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    padding: 13px; border-radius: 2px;
+    transition: opacity .2s; margin-top: 8px;
+  }
+  .btn-apply:hover { opacity: .88; }
+  .btn-reset {
+    width: 100%; margin-top: 8px;
+    background: transparent; color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: .85rem; letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border); cursor: pointer;
+    padding: 10px; border-radius: 2px;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-reset:hover { border-color: var(--muted); color: var(--text); }
+  .editor-saved-msg {
+    display: none;
+    text-align: center; color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem; letter-spacing: .1em;
+    padding: 10px; margin-top: 8px;
+  }
+  .color-row { display: flex; gap: 8px; align-items: center; }
+  .color-row input[type=color] {
+    width: 40px; height: 36px; padding: 2px; cursor: pointer;
+  }
+  .color-row input[type=text] { flex: 1; }
+
+  /* Responsive */
+  @media(max-width: 768px) {
     nav { padding: 0 20px; }
     .nav-links { display: none; }
     section { padding: 64px 20px; }
-    .hero-content { padding: 0 20px; }
-    .hero-stats { left: 20px; right: 20px; gap: 24px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .about-grid { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: 1fr; }
-    .gallery-item:nth-child(1) { grid-column: span 1; }
+    #hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    #sobre { flex-direction: column; }
+    .contact-layout { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 24px; text-align: center; }
-    .footer-links { flex-wrap: wrap; justify-content: center; }
+    footer { padding: 32px 20px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-logo" onclick="showPage('inicio')">ARL<span>A</span>CO</a>
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="logo">ARL<span>ACO</span></a>
   <ul class="nav-links">
-    <li><a href="#" onclick="showPage('inicio')" class="active" id="nav-inicio">Início</a></li>
-    <li><a href="#" onclick="showPage('servicos')" id="nav-servicos">Serviços</a></li>
-    <li><a href="#" onclick="showPage('galeria')" id="nav-galeria">Galeria</a></li>
-    <li><a href="#" onclick="showPage('sobre')" id="nav-sobre">Sobre Nós</a></li>
-    <li><a href="#" onclick="showPage('contactos')" id="nav-contactos" class="nav-cta">Contactos</a></li>
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#contactos">Contactos</a></li>
   </ul>
+  <button class="btn-edit-nav" onclick="openEditor()">✎ Editar Site</button>
 </nav>
 
-<!-- ═══════════ INÍCIO ═══════════ -->
-<div id="page-inicio" class="page active">
-
-  <div class="hero">
-    <div class="hero-content">
-      <div class="hero-tag">Desde 2005 · Portugal</div>
-      <h1>Especialistas em<br><em>Indústria do Betão</em></h1>
-      <p>Instalação, gestão e conservação de equipamentos para betão, pré-fabricados, argamassas e agregados. Soluções industriais com décadas de experiência.</p>
-      <div class="hero-actions">
-        <a href="#" class="btn-primary" onclick="showPage('contactos')">Pedir orçamento</a>
-        <a href="#" class="btn-outline" onclick="showPage('servicos')">Ver serviços</a>
-      </div>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Desde 2005 • Vila Nova de Gaia</div>
+    <h1 class="hero-title">
+      <span id="hero-title-1">Especialistas</span><br>
+      <em id="hero-title-2">em Betão</em><br>
+      <span id="hero-title-3">Industrial</span>
+    </h1>
+    <p class="hero-sub" id="hero-subtitle">Instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.</p>
+    <div class="hero-cta">
+      <a href="#contactos" class="btn-primary">Pedir Orçamento</a>
+      <a href="#servicos" class="btn-ghost">Ver Serviços</a>
     </div>
     <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">20+</div>
-        <div class="stat-label">Anos de experiência</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Centrais de betão montadas</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">6</div>
-        <div class="stat-label">Áreas de especialização</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Serviços resumo -->
-  <section id="servicos-home" style="background: var(--off-white);">
-    <div class="section-header">
-      <span class="section-tag">O que fazemos</span>
-      <h2 class="section-title">Soluções para a <em>indústria</em></h2>
-      <p class="section-desc">Uma gama completa de serviços técnicos especializados para o setor do betão, argamassas e instalações industriais.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </div>
-        <div class="service-name">Centrais de Betão</div>
-        <div class="service-desc">Montagem e manutenção completa de centrais de betão. Desde 2016 com 3 instalações operacionais em Portugal.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-        </div>
-        <div class="service-name">Equipamentos de Betão</div>
-        <div class="service-desc">Vasta gama de equipamentos para a indústria do betão, comprovados no mercado há vários anos.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <div class="service-name">Linhas de Ensacagem</div>
-        <div class="service-desc">Sistemas automáticos e semi-automáticos para pós, granulados e pellets. Sacos de válvulas, boca aberta e bobinas de filme.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">04</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="service-name">Balanças Aditivos</div>
-        <div class="service-desc">Sistemas de dosagem de precisão para pesagem e descarga por gravidade com células de carga.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">05</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <div class="service-name">Instalações Elétricas</div>
-        <div class="service-desc">ITED, CCTV, sistemas contra intrusão e incêndio. Moradias, pavilhões industriais e superfícies comerciais.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">06</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        </div>
-        <div class="service-name">Gestão de Frotas</div>
-        <div class="service-desc">Controlo e localização GPS de veículos via web, tablet e smartphone com o sistema ARCO MOV.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA strip -->
-  <section style="background: var(--gold); padding: 56px 48px;">
-    <div style="max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
       <div>
-        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; color: var(--white); text-transform: uppercase; letter-spacing: 1px;">Pronto para começar?</div>
-        <div style="font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.75); margin-top: 6px;">Contacte-nos para um orçamento sem compromisso.</div>
+        <div class="stat-num" id="stat1-num">+20</div>
+        <div class="stat-label" id="stat1-label">Anos de Experiência</div>
       </div>
-      <a href="#" class="btn-primary" onclick="showPage('contactos')" style="background: var(--navy); white-space: nowrap;">Falar connosco</a>
+      <div>
+        <div class="stat-num" id="stat2-num">100+</div>
+        <div class="stat-label" id="stat2-label">Clientes Satisfeitos</div>
+      </div>
+      <div>
+        <div class="stat-num" id="stat3-num">6</div>
+        <div class="stat-label" id="stat3-label">Áreas de Serviço</div>
+      </div>
     </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">ARL<span>A</span>CO</div>
-    <ul class="footer-links">
-      <li><a href="#" onclick="showPage('servicos')">Serviços</a></li>
-      <li><a href="#" onclick="showPage('galeria')">Galeria</a></li>
-      <li><a href="#" onclick="showPage('sobre')">Sobre Nós</a></li>
-      <li><a href="#" onclick="showPage('contactos')">Contactos</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 ARLACO · Todos os direitos reservados</div>
-  </footer>
-</div>
-
-<!-- ═══════════ SERVIÇOS ═══════════ -->
-<div id="page-servicos" class="page">
-  <div style="padding-top: 64px; background: var(--navy); padding-bottom: 64px; padding-left: 48px; padding-right: 48px;">
-    <span class="section-tag" style="color: var(--gold-light);">O que oferecemos</span>
-    <h1 class="section-title" style="color: var(--white); margin-top: 8px;">Nossos <em>Serviços</em></h1>
   </div>
+</section>
 
-  <section id="servicos">
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </div>
-        <div class="service-name">Centrais de Betão</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Em 2016 montámos a nossa primeira central de betão em Portugal. Desde então já realizámos 3 montagens de centrais com bastante produção. Oferecemos serviço completo: instalação, comissionamento, formação e manutenção preventiva e corretiva.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-        </div>
-        <div class="service-name">Equipamentos de Betão</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Dispomos de uma vasta gama de equipamentos de betão comprovados no mercado há vários anos. Soluções para centrais de betão, argamassas, pré-fabricados e agregados.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <div class="service-name">Linhas de Ensacagem</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Sistemas de enchimento de sacos automáticos e semi-automáticos para qualquer tipo de indústria. Pós, granulados, pellets. Soluções para peso líquido e peso bruto, sacos de boca aberta, sacos de válvulas e bobinas de filme.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">04</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="service-name">Balanças Aditivos</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Sistema de dosagem para pesagem e descarga por gravidade. Permite a mistura do valor ideal medido com precisão através de células de carga de alta qualidade.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">05</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <div class="service-name">Instalações Elétricas</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Execução de instalações elétricas, ITED, CCTV, sistemas contra intrusão e incêndio. Além do comércio de material elétrico, executamos instalação e certificação técnica em moradias, blocos de apartamentos, pavilhões industriais e superfícies comerciais.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">06</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        </div>
-        <div class="service-name">Gestão de Frotas</div>
-        <div class="service-desc" style="font-size: 15px; margin-top: 12px;">Sistema ARCO MOV de controlo e localização GPS para qualquer veículo. Módulo GPS com terminal adicional para visualização de parâmetros. Disponível em PC, Tablet, Smartphone e iPhone.</div>
-      </div>
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-tag">O Que Fazemos</div>
+  <h2 class="section-title">Serviços</h2>
+  <div class="servicos-grid" id="servicos-grid">
+    <div class="servico-card" onclick="openServico(0)" tabindex="0" role="button">
+      <div class="servico-num">01</div>
+      <div class="servico-name" id="s1-name">Centrais de Betão</div>
+      <div class="servico-desc" id="s1-desc">Instalação e manutenção de centrais de betão de alta performance para a indústria.</div>
+      <div class="servico-arrow">Ver mais →</div>
     </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">ARL<span>A</span>CO</div>
-    <ul class="footer-links">
-      <li><a href="#" onclick="showPage('inicio')">Início</a></li>
-      <li><a href="#" onclick="showPage('galeria')">Galeria</a></li>
-      <li><a href="#" onclick="showPage('sobre')">Sobre Nós</a></li>
-      <li><a href="#" onclick="showPage('contactos')">Contactos</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 ARLACO · Todos os direitos reservados</div>
-  </footer>
-</div>
-
-<!-- ═══════════ SOBRE NÓS ═══════════ -->
-<div id="page-sobre" class="page">
-  <section id="sobre" style="padding-top: 128px;">
-    <div class="about-grid">
-      <div class="about-visual">
-        <div class="about-lines">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
-            <line x1="0" y1="50" x2="400" y2="50" stroke="white" stroke-width="0.5"/>
-            <line x1="0" y1="100" x2="400" y2="100" stroke="white" stroke-width="0.5"/>
-            <line x1="0" y1="150" x2="400" y2="150" stroke="white" stroke-width="0.5"/>
-            <line x1="0" y1="200" x2="400" y2="200" stroke="white" stroke-width="0.5"/>
-            <line x1="0" y1="250" x2="400" y2="250" stroke="white" stroke-width="0.5"/>
-            <line x1="50" y1="0" x2="50" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="100" y1="0" x2="100" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="150" y1="0" x2="150" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="200" y1="0" x2="200" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="250" y1="0" x2="250" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="300" y1="0" x2="300" y2="300" stroke="white" stroke-width="0.5"/>
-            <line x1="350" y1="0" x2="350" y2="300" stroke="white" stroke-width="0.5"/>
-          </svg>
-        </div>
-        <div style="text-align: center; position: relative; z-index: 2;">
-          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 64px; letter-spacing: 8px; color: rgba(255,255,255,0.08);">ARLACO</div>
-          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 4px; color: rgba(255,255,255,0.3); text-transform: uppercase;">Indústria do Betão</div>
-        </div>
-        <div class="about-year">
-          <strong>2005</strong>
-          <span>Fundada em</span>
-        </div>
-      </div>
-      <div class="about-text">
-        <span class="section-tag">Sobre nós</span>
-        <h2 class="section-title" style="margin-top: 8px; margin-bottom: 24px;">Uma empresa com <em>história</em></h2>
-        <p>A ARLACO é uma empresa cuja atividade iniciou no ano de 2005, dedicando-se à instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.</p>
-        <p>No âmbito da nossa atividade, procurando sempre servir os nossos clientes, dispomos também de uma vasta gama de componentes para centrais de betão e argamassas, linhas de ensacagem, pedreiras e pré-fabricados.</p>
-        <p>Estamos também preparados para oferecer aos nossos clientes os mais diversos tipos de instalações elétricas, com certificação e acompanhamento técnico especializado.</p>
-        <div class="about-highlights">
-          <div class="highlight">
-            <strong>20+ anos</strong>
-            <span>De experiência no setor</span>
-          </div>
-          <div class="highlight">
-            <strong>3 centrais</strong>
-            <span>Montadas em Portugal</span>
-          </div>
-          <div class="highlight">
-            <strong>6 áreas</strong>
-            <span>De especialização</span>
-          </div>
-          <div class="highlight">
-            <strong>100%</strong>
-            <span>Foco no cliente</span>
-          </div>
-        </div>
-      </div>
+    <div class="servico-card" onclick="openServico(1)" tabindex="0" role="button">
+      <div class="servico-num">02</div>
+      <div class="servico-name" id="s2-name">Equipamentos de Betão</div>
+      <div class="servico-desc" id="s2-desc">Fornecimento e assistência de equipamentos especializados para produção de betão.</div>
+      <div class="servico-arrow">Ver mais →</div>
     </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">ARL<span>A</span>CO</div>
-    <ul class="footer-links">
-      <li><a href="#" onclick="showPage('inicio')">Início</a></li>
-      <li><a href="#" onclick="showPage('servicos')">Serviços</a></li>
-      <li><a href="#" onclick="showPage('contactos')">Contactos</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 ARLACO · Todos os direitos reservados</div>
-  </footer>
-</div>
-
-<!-- ═══════════ GALERIA ═══════════ -->
-<div id="page-galeria" class="page">
-  <div style="padding-top: 64px; background: var(--navy); padding-bottom: 64px; padding-left: 48px; padding-right: 48px;">
-    <span class="section-tag" style="color: var(--gold-light);">Trabalhos realizados</span>
-    <h1 class="section-title" style="color: var(--white); margin-top: 8px;">Nossa <em>Galeria</em></h1>
+    <div class="servico-card" onclick="openServico(2)" tabindex="0" role="button">
+      <div class="servico-num">03</div>
+      <div class="servico-name" id="s4-name">Linhas de Ensacagem</div>
+      <div class="servico-desc" id="s4-desc">Instalação e manutenção de linhas de ensacagem para argamassas e agregados.</div>
+      <div class="servico-arrow">Ver mais →</div>
+    </div>
+    <div class="servico-card" onclick="openServico(3)" tabindex="0" role="button">
+      <div class="servico-num">04</div>
+      <div class="servico-name" id="s5-name">Balança Aditivos</div>
+      <div class="servico-desc" id="s5-desc">Sistemas de pesagem e doseamento de aditivos com alta precisão.</div>
+      <div class="servico-arrow">Ver mais →</div>
+    </div>
+    <div class="servico-card" onclick="openServico(4)" tabindex="0" role="button">
+      <div class="servico-num">05</div>
+      <div class="servico-name" id="s6-name">Instalações Elétricas</div>
+      <div class="servico-desc" id="s6-desc">Projetos e execução de instalações elétricas industriais completas.</div>
+      <div class="servico-arrow">Ver mais →</div>
+    </div>
   </div>
-  <section id="galeria">
-    <div class="gallery-grid">
-      <div class="gallery-item" style="background: #1a2c4e;">
-        <div class="gallery-placeholder">Central de Betão<br>Instalação 2022</div>
-        <div class="gallery-overlay"><span>Central de Betão</span></div>
-      </div>
-      <div class="gallery-item" style="background: #162440;">
-        <div class="gallery-placeholder">Equipamentos<br>de Betão</div>
-        <div class="gallery-overlay"><span>Equipamentos</span></div>
-      </div>
-      <div class="gallery-item" style="background: #1c3056;">
-        <div class="gallery-placeholder">Linha de<br>Ensacagem</div>
-        <div class="gallery-overlay"><span>Linha de Ensacagem</span></div>
-      </div>
-      <div class="gallery-item" style="background: #131e36;">
-        <div class="gallery-placeholder">Balança<br>de Aditivos</div>
-        <div class="gallery-overlay"><span>Balança Aditivos</span></div>
-      </div>
-      <div class="gallery-item" style="background: #1e3060;">
-        <div class="gallery-placeholder">Instalação<br>Elétrica Industrial</div>
-        <div class="gallery-overlay"><span>Instalação Elétrica</span></div>
-      </div>
-      <div class="gallery-item" style="background: #152848;">
-        <div class="gallery-placeholder">Gestão<br>de Frotas GPS</div>
-        <div class="gallery-overlay"><span>Gestão de Frotas</span></div>
-      </div>
-    </div>
-    <p style="margin-top: 32px; font-size: 14px; color: var(--gray-mid); font-style: italic;">As imagens da galeria serão substituídas pelas fotografias reais dos vossos projetos.</p>
-  </section>
-  <footer>
-    <div class="footer-logo">ARL<span>A</span>CO</div>
-    <ul class="footer-links">
-      <li><a href="#" onclick="showPage('inicio')">Início</a></li>
-      <li><a href="#" onclick="showPage('servicos')">Serviços</a></li>
-      <li><a href="#" onclick="showPage('contactos')">Contactos</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 ARLACO · Todos os direitos reservados</div>
-  </footer>
-</div>
+</section>
 
-<!-- ═══════════ CONTACTOS ═══════════ -->
-<div id="page-contactos" class="page">
-  <section id="contactos" style="padding-top: 128px;">
-    <div class="section-header">
-      <span class="section-tag">Fale connosco</span>
-      <h2 class="section-title" style="color: var(--white);">Entre em <em>contacto</em></h2>
-      <p class="section-desc">Estamos disponíveis para responder a todas as suas questões e elaborar orçamentos sem compromisso.</p>
+<!-- DETALHE SERVIÇO -->
+<section id="servico-detalhe">
+  <div class="detail-back" onclick="closeServico()">← Voltar aos Serviços</div>
+  <div class="detail-layout">
+    <div class="detail-left">
+      <div class="detail-num" id="detail-num">01</div>
+      <div class="section-tag" style="margin-bottom:12px">Serviço</div>
+      <h2 class="section-title" id="detail-title" style="margin-bottom:24px"></h2>
+      <div class="detail-tabs">
+        <button class="detail-tab active" onclick="switchDetailTab(this,'dtab-desc')">Descrição</button>
+        <button class="detail-tab" onclick="switchDetailTab(this,'dtab-processo')">Processo</button>
+        <button class="detail-tab" onclick="switchDetailTab(this,'dtab-porque')">Porquê nós</button>
+      </div>
+      <div id="dtab-desc" class="detail-tab-content">
+        <p class="detail-body" id="detail-desc"></p>
+        <ul class="detail-list" id="detail-list"></ul>
+      </div>
+      <div id="dtab-processo" class="detail-tab-content" style="display:none">
+        <div class="process-steps" id="detail-steps"></div>
+      </div>
+      <div id="dtab-porque" class="detail-tab-content" style="display:none">
+        <p class="detail-body" id="detail-porque"></p>
+      </div>
+      <a href="#contactos" class="btn-primary" onclick="closeServico()" style="margin-top:32px;display:inline-block">Pedir Orçamento →</a>
     </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Morada</div>
-            <div class="contact-item-value">Portugal</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Telefone</div>
-            <div class="contact-item-value">Consulte o site arlaco.pt</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <div>
-            <div class="contact-item-label">E-mail</div>
-            <div class="contact-item-value">Consulte o site arlaco.pt</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div>
-            <div class="contact-item-label">Horário</div>
-            <div class="contact-item-value">Segunda a Sexta<br>09:00 – 18:00</div>
+    <div class="detail-right">
+      <div class="detail-icon-box" id="detail-icon"></div>
+      <div class="detail-facts" id="detail-facts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-img">
+    <div class="sobre-icon">⚙️</div>
+  </div>
+  <div class="sobre-text">
+    <div class="section-tag">Quem Somos</div>
+    <h2 class="section-title">Sobre a<br>ARLACO</h2>
+    <p class="sobre-body" id="sobre-texto1">A ARLACO é uma empresa cuja atividade iniciou no ano de 2005, dedicando-se à instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.</p>
+    <p class="sobre-body" id="sobre-texto2">No âmbito da nossa atividade, procurando sempre servir os nossos clientes, dispomos de uma vasta gama de componentes para centrais de betão e argamassas, linhas de ensacagem, pedreiras e pré-fabricados.</p>
+    <p class="sobre-body" id="sobre-texto3">Estamos também preparados para oferecer aos nossos clientes os mais diversos tipos de instalações elétricas.</p>
+    <a href="#contactos" class="btn-primary">Fale Connosco</a>
+  </div>
+</section>
+
+<!-- CONTACTOS -->
+<section id="contactos">
+  <div class="section-tag">Fale Connosco</div>
+  <h2 class="section-title">Contactos</h2>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Telefone</div>
+          <div class="contact-value">
+            <a href="tel:+351227128279" id="contact-tel">+351 227 128 279/80</a>
           </div>
         </div>
       </div>
-      <div class="contact-form" id="contact-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nome</label>
-            <input type="text" placeholder="O seu nome">
-          </div>
-          <div class="form-group">
-            <label>Empresa</label>
-            <input type="text" placeholder="Nome da empresa">
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:arlaco@arlaco.pt" id="contact-email">arlaco@arlaco.pt</a>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>E-mail</label>
-            <input type="email" placeholder="email@exemplo.pt">
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Morada</div>
+          <div class="contact-value" id="contact-morada">
+            Rua do Covelo, 78<br>
+            Vila Nova de Gaia<br>
+            4410-285 Canelas, Portugal
           </div>
-          <div class="form-group">
-            <label>Telefone</label>
-            <input type="tel" placeholder="+351 000 000 000">
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Horário</div>
+          <div class="contact-value" id="contact-horario">
+            Segunda – Sexta: 09:00–18:00<br>
+            Sábado: 09:00–13:00
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="contact-form">
+      <div class="form-title">Enviar Mensagem</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="f-nome" placeholder="O seu nome">
         </div>
         <div class="form-group">
-          <label>Serviço de interesse</label>
-          <select>
-            <option value="" disabled selected>Selecione um serviço</option>
-            <option>Centrais de Betão</option>
-            <option>Equipamentos de Betão</option>
-            <option>Linhas de Ensacagem</option>
-            <option>Balanças Aditivos</option>
-            <option>Instalações Elétricas</option>
-            <option>Gestão de Frotas</option>
-            <option>Outro</option>
-          </select>
+          <label>Empresa</label>
+          <input type="text" id="f-empresa" placeholder="Empresa (opcional)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="f-email" placeholder="email@exemplo.pt">
         </div>
         <div class="form-group">
-          <label>Mensagem</label>
-          <textarea placeholder="Descreva o seu projeto ou questão..."></textarea>
+          <label>Telefone</label>
+          <input type="tel" id="f-tel" placeholder="+351 ...">
         </div>
-        <button class="form-submit" onclick="submitForm()">Enviar mensagem</button>
-        <div class="form-success" id="form-success">Mensagem enviada com sucesso! Entraremos em contacto brevemente.</div>
+      </div>
+      <div class="form-group">
+        <label>Assunto</label>
+        <select id="f-assunto">
+          <option value="">Selecione um assunto...</option>
+          <option>Centrais de Betão</option>
+          <option>Equipamentos de Betão</option>
+          <option>Gestão de Frotas</option>
+          <option>Linhas de Ensacagem</option>
+          <option>Balança Aditivos</option>
+          <option>Instalações Elétricas</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem *</label>
+        <textarea id="f-mensagem" placeholder="Descreva o seu pedido..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="enviarFormulario()">Enviar Mensagem →</button>
+      <div class="form-success" id="form-success">
+        ✓ Mensagem enviada! Entraremos em contacto brevemente.
       </div>
     </div>
-  </section>
-  <footer style="background: #04080f;">
-    <div class="footer-logo">ARL<span>A</span>CO</div>
-    <ul class="footer-links">
-      <li><a href="#" onclick="showPage('inicio')">Início</a></li>
-      <li><a href="#" onclick="showPage('servicos')">Serviços</a></li>
-      <li><a href="#" onclick="showPage('sobre')">Sobre Nós</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 ARLACO · Todos os direitos reservados</div>
-  </footer>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ARL<span>ACO</span></div>
+  <div class="footer-copy" id="footer-copy">© 2026 ARLACO – Todos os direitos reservados</div>
+</footer>
+
+<!-- EDITOR OVERLAY -->
+<div class="editor-overlay" id="editor-overlay" onclick="closeOnBackdrop(event)">
+  <div class="editor-panel">
+    <div class="editor-header">
+      <div class="editor-title">✎ Painel de Edição</div>
+      <button class="editor-close" onclick="closeEditor()">✕</button>
+    </div>
+    <div class="editor-tabs">
+      <button class="editor-tab active" onclick="switchTab(this,'tab-hero')">Hero</button>
+      <button class="editor-tab" onclick="switchTab(this,'tab-servicos')">Serviços</button>
+      <button class="editor-tab" onclick="switchTab(this,'tab-contactos')">Contactos</button>
+      <button class="editor-tab" onclick="switchTab(this,'tab-estilo')">Estilo</button>
+    </div>
+    <div class="editor-body">
+
+      <!-- TAB HERO -->
+      <div id="tab-hero">
+        <div class="editor-section">
+          <div class="editor-section-title">Título Principal</div>
+          <div class="editor-field">
+            <label>Linha 1</label>
+            <input type="text" id="e-title1" value="Especialistas">
+          </div>
+          <div class="editor-field">
+            <label>Linha 2 (destaque)</label>
+            <input type="text" id="e-title2" value="em Betão">
+          </div>
+          <div class="editor-field">
+            <label>Linha 3</label>
+            <input type="text" id="e-title3" value="Industrial">
+          </div>
+          <div class="editor-field">
+            <label>Subtítulo</label>
+            <textarea id="e-subtitle">Instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.</textarea>
+          </div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Estatísticas</div>
+          <div class="editor-field"><label>Stat 1 – Número</label><input type="text" id="e-s1n" value="+20"></div>
+          <div class="editor-field"><label>Stat 1 – Etiqueta</label><input type="text" id="e-s1l" value="Anos de Experiência"></div>
+          <div class="editor-field"><label>Stat 2 – Número</label><input type="text" id="e-s2n" value="100+"></div>
+          <div class="editor-field"><label>Stat 2 – Etiqueta</label><input type="text" id="e-s2l" value="Clientes Satisfeitos"></div>
+          <div class="editor-field"><label>Stat 3 – Número</label><input type="text" id="e-s3n" value="6"></div>
+          <div class="editor-field"><label>Stat 3 – Etiqueta</label><input type="text" id="e-s3l" value="Áreas de Serviço"></div>
+        </div>
+      </div>
+
+      <!-- TAB SERVIÇOS -->
+      <div id="tab-servicos" style="display:none">
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 1</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s1name" value="Centrais de Betão"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s1desc">Instalação e manutenção de centrais de betão de alta performance para a indústria.</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 2</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s2name" value="Equipamentos de Betão"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s2desc">Fornecimento e assistência de equipamentos especializados para produção de betão.</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 3</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s3name" value="Gestão de Frotas"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s3desc">Gestão eficiente de frotas de veículos e maquinaria industrial.</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 4</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s4name" value="Linhas de Ensacagem"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s4desc">Instalação e manutenção de linhas de ensacagem para argamassas e agregados.</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 5</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s5name" value="Balança Aditivos"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s5desc">Sistemas de pesagem e doseamento de aditivos com alta precisão.</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Serviço 6</div>
+          <div class="editor-field"><label>Nome</label><input type="text" id="e-s6name" value="Instalações Elétricas"></div>
+          <div class="editor-field"><label>Descrição</label><textarea id="e-s6desc">Projetos e execução de instalações elétricas industriais completas.</textarea></div>
+        </div>
+      </div>
+
+      <!-- TAB CONTACTOS -->
+      <div id="tab-contactos" style="display:none">
+        <div class="editor-section">
+          <div class="editor-section-title">Informações de Contacto</div>
+          <div class="editor-field"><label>Telefone</label><input type="text" id="e-tel" value="+351 227 128 279/80"></div>
+          <div class="editor-field"><label>Email</label><input type="text" id="e-email" value="arlaco@arlaco.pt"></div>
+          <div class="editor-field"><label>Morada</label><textarea id="e-morada">Rua do Covelo, 78
+Vila Nova de Gaia
+4410-285 Canelas, Portugal</textarea></div>
+          <div class="editor-field"><label>Horário</label><textarea id="e-horario">Segunda – Sexta: 09:00–18:00
+Sábado: 09:00–13:00</textarea></div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Rodapé</div>
+          <div class="editor-field"><label>Texto de Copyright</label><input type="text" id="e-copy" value="© 2026 ARLACO – Todos os direitos reservados"></div>
+        </div>
+      </div>
+
+      <!-- TAB ESTILO -->
+      <div id="tab-estilo" style="display:none">
+        <div class="editor-section">
+          <div class="editor-section-title">Cores</div>
+          <div class="editor-field">
+            <label>Cor de Destaque</label>
+            <div class="color-row">
+              <input type="color" id="e-color-accent" value="#F5C518" oninput="previewColor(this.value)">
+              <input type="text" id="e-color-text" value="#F5C518" oninput="syncColor(this.value)">
+            </div>
+          </div>
+        </div>
+        <div class="editor-section">
+          <div class="editor-section-title">Sobre Nós – Texto</div>
+          <div class="editor-field"><label>Parágrafo 1</label><textarea id="e-sobre1">A ARLACO é uma empresa cuja atividade iniciou no ano de 2005, dedicando-se à instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.</textarea></div>
+          <div class="editor-field"><label>Parágrafo 2</label><textarea id="e-sobre2">No âmbito da nossa atividade, procurando sempre servir os nossos clientes, dispomos de uma vasta gama de componentes para centrais de betão e argamassas, linhas de ensacagem, pedreiras e pré-fabricados.</textarea></div>
+          <div class="editor-field"><label>Parágrafo 3</label><textarea id="e-sobre3">Estamos também preparados para oferecer aos nossos clientes os mais diversos tipos de instalações elétricas.</textarea></div>
+        </div>
+      </div>
+
+      <button class="btn-apply" onclick="applyChanges()">✓ Aplicar Alterações</button>
+      <button class="btn-reset" onclick="resetChanges()">↺ Repor Padrão</button>
+      <div class="editor-saved-msg" id="saved-msg">✓ Alterações aplicadas com sucesso!</div>
+    </div>
+  </div>
 </div>
 
 <script>
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  const navEl = document.getElementById('nav-' + id);
-  if (navEl) navEl.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  return false;
+// ── EDITOR ──
+function openEditor() {
+  document.getElementById('editor-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeEditor() {
+  document.getElementById('editor-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnBackdrop(e) {
+  if (e.target === document.getElementById('editor-overlay')) closeEditor();
+}
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#tab-hero,#tab-servicos,#tab-contactos,#tab-estilo')
+    .forEach(t => t.style.display = 'none');
+  document.getElementById(tabId).style.display = 'block';
 }
 
-function submitForm() {
-  const btn = document.querySelector('.form-submit');
-  btn.textContent = 'A enviar...';
-  btn.disabled = true;
-  setTimeout(() => {
-    document.getElementById('form-success').style.display = 'block';
-    btn.style.display = 'none';
-  }, 1200);
+function applyChanges() {
+  // Hero
+  set('hero-title-1', 'e-title1');
+  set('hero-title-2', 'e-title2');
+  set('hero-title-3', 'e-title3');
+  set('hero-subtitle', 'e-subtitle');
+  set('stat1-num', 'e-s1n'); set('stat1-label', 'e-s1l');
+  set('stat2-num', 'e-s2n'); set('stat2-label', 'e-s2l');
+  set('stat3-num', 'e-s3n'); set('stat3-label', 'e-s3l');
+  // Serviços
+  set('s1-name','e-s1name'); set('s1-desc','e-s1desc');
+  set('s2-name','e-s2name'); set('s2-desc','e-s2desc');
+  set('s3-name','e-s3name'); set('s3-desc','e-s3desc');
+  set('s4-name','e-s4name'); set('s4-desc','e-s4desc');
+  set('s5-name','e-s5name'); set('s5-desc','e-s5desc');
+  set('s6-name','e-s6name'); set('s6-desc','e-s6desc');
+  // Contactos
+  const telVal = val('e-tel');
+  document.getElementById('contact-tel').textContent = telVal;
+  document.getElementById('contact-tel').href = 'tel:' + telVal.replace(/\s/g,'');
+  const emailVal = val('e-email');
+  document.getElementById('contact-email').textContent = emailVal;
+  document.getElementById('contact-email').href = 'mailto:' + emailVal;
+  document.getElementById('contact-morada').innerHTML = val('e-morada').replace(/\n/g,'<br>');
+  document.getElementById('contact-horario').innerHTML = val('e-horario').replace(/\n/g,'<br>');
+  set('footer-copy','e-copy');
+  // Sobre
+  set('sobre-texto1','e-sobre1');
+  set('sobre-texto2','e-sobre2');
+  set('sobre-texto3','e-sobre3');
+  // Cor
+  document.documentElement.style.setProperty('--yellow', val('e-color-text'));
+
+  // Save to localStorage
+  saveToStorage();
+
+  const msg = document.getElementById('saved-msg');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 2000);
 }
+
+function set(domId, inputId) {
+  document.getElementById(domId).textContent = val(inputId);
+}
+function val(id) { return document.getElementById(id).value; }
+
+function previewColor(v) {
+  document.getElementById('e-color-text').value = v;
+  document.documentElement.style.setProperty('--yellow', v);
+}
+function syncColor(v) {
+  document.getElementById('e-color-accent').value = v;
+  document.documentElement.style.setProperty('--yellow', v);
+}
+
+const DEFAULTS = {
+  'e-title1':'Especialistas','e-title2':'em Betão','e-title3':'Industrial',
+  'e-subtitle':'Instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.',
+  'e-s1n':'+20','e-s1l':'Anos de Experiência',
+  'e-s2n':'100+','e-s2l':'Clientes Satisfeitos',
+  'e-s3n':'6','e-s3l':'Áreas de Serviço',
+  'e-s1name':'Centrais de Betão','e-s1desc':'Instalação e manutenção de centrais de betão de alta performance para a indústria.',
+  'e-s2name':'Equipamentos de Betão','e-s2desc':'Fornecimento e assistência de equipamentos especializados para produção de betão.',
+  'e-s3name':'Gestão de Frotas','e-s3desc':'Gestão eficiente de frotas de veículos e maquinaria industrial.',
+  'e-s4name':'Linhas de Ensacagem','e-s4desc':'Instalação e manutenção de linhas de ensacagem para argamassas e agregados.',
+  'e-s5name':'Balança Aditivos','e-s5desc':'Sistemas de pesagem e doseamento de aditivos com alta precisão.',
+  'e-s6name':'Instalações Elétricas','e-s6desc':'Projetos e execução de instalações elétricas industriais completas.',
+  'e-tel':'+351 227 128 279/80','e-email':'arlaco@arlaco.pt',
+  'e-morada':'Rua do Covelo, 78\nVila Nova de Gaia\n4410-285 Canelas, Portugal',
+  'e-horario':'Segunda – Sexta: 09:00–18:00\nSábado: 09:00–13:00',
+  'e-copy':'© 2026 ARLACO – Todos os direitos reservados',
+  'e-sobre1':'A ARLACO é uma empresa cuja atividade iniciou no ano de 2005, dedicando-se à instalação, gestão e conservação de equipamentos para a indústria do betão, pré-fabricados, argamassas e agregados.',
+  'e-sobre2':'No âmbito da nossa atividade, procurando sempre servir os nossos clientes, dispomos de uma vasta gama de componentes para centrais de betão e argamassas, linhas de ensacagem, pedreiras e pré-fabricados.',
+  'e-sobre3':'Estamos também preparados para oferecer aos nossos clientes os mais diversos tipos de instalações elétricas.',
+  'e-color-text':'#F5C518'
+};
+
+function resetChanges() {
+  Object.entries(DEFAULTS).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = v;
+  });
+  applyChanges();
+  localStorage.removeItem('arlaco_data');
+}
+
+function saveToStorage() {
+  const data = {};
+  Object.keys(DEFAULTS).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  localStorage.setItem('arlaco_data', JSON.stringify(data));
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem('arlaco_data');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    Object.entries(data).forEach(([id, v]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = v;
+    });
+    applyChanges();
+  } catch(e) {}
+}
+
+// ── FORMULÁRIO ──
+function enviarFormulario() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-mensagem').value.trim();
+  if (!nome || !email || !msg) {
+    alert('Por favor preencha os campos obrigatórios: Nome, Email e Mensagem.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Por favor introduza um email válido.');
+    return;
+  }
+  // Construct mailto link as fallback
+  const assunto = document.getElementById('f-assunto').value || 'Contacto via Site';
+  const empresa = document.getElementById('f-empresa').value;
+  const tel = document.getElementById('f-tel').value;
+  const corpo = `Nome: ${nome}\nEmpresa: ${empresa}\nTelefone: ${tel}\n\n${msg}`;
+  window.location.href = `mailto:arlaco@arlaco.pt?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  // Show success
+  document.getElementById('form-success').style.display = 'block';
+  ['f-nome','f-empresa','f-email','f-tel','f-mensagem'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-assunto').value = '';
+}
+
+// ── SERVIÇOS DETALHE ──
+const SERVICOS_DATA = [
+  {
+    num: '01',
+    icon: '🏗️',
+    title: 'Centrais de Betão',
+    desc: 'A ARLACO oferece um serviço completo de instalação, configuração e manutenção de centrais de betão para todo o tipo de indústria. Trabalhamos com equipamentos de última geração, garantindo eficiência máxima e produção contínua sem falhas.',
+    list: [
+      'Instalação de centrais de betão de pequena, média e grande capacidade',
+      'Comissionamento e arranque assistido em obra',
+      'Manutenção preventiva e corretiva programada',
+      'Revisão e substituição de componentes críticos',
+      'Formação de operadores no local'
+    ],
+    processo: [
+      { t: 'Avaliação', d: 'Visita técnica ao local para análise das necessidades e condicionantes da obra.' },
+      { t: 'Proposta', d: 'Elaboração de proposta técnica com especificações, cronograma e orçamento detalhado.' },
+      { t: 'Instalação', d: 'Montagem e instalação da central por técnicos especializados com equipamento próprio.' },
+      { t: 'Testes', d: 'Realização de testes funcionais e ajustes para garantir o desempenho esperado.' },
+      { t: 'Acompanhamento', d: 'Suporte pós-instalação e contratos de manutenção adaptados às necessidades do cliente.' }
+    ],
+    porque: 'Com mais de 20 anos de experiência em centrais de betão, a ARLACO é uma referência no setor. A nossa equipa técnica conhece profundamente as principais marcas e modelos do mercado, permitindo diagnósticos rápidos e soluções eficazes. Garantimos tempos de resposta reduzidos e máxima disponibilidade dos equipamentos.',
+    facts: [{ v: '+20', l: 'Anos de Exp.' }, { v: '100%', l: 'Comprometimento' }, { v: '24h', l: 'Resposta Urgente' }, { v: 'PT', l: 'Cobertura Nacional' }]
+  },
+  {
+    num: '02',
+    icon: '⚙️',
+    title: 'Equipamentos de Betão',
+    desc: 'Fornecemos, instalamos e assistimos uma vasta gama de equipamentos para a produção e transporte de betão. O nosso catálogo abrange componentes para as principais marcas do mercado, com disponibilidade imediata de peças de desgaste e substituição.',
+    list: [
+      'Fornecimento de componentes originais e alternativos de qualidade',
+      'Instalação de misturadores, telas transportadoras e silos',
+      'Assistência técnica em obra com viatura equipada',
+      'Stock de peças de desgaste para entrega rápida',
+      'Consultoria na escolha do equipamento mais adequado'
+    ],
+    processo: [
+      { t: 'Diagnóstico', d: 'Análise do equipamento existente e identificação das necessidades ou falhas.' },
+      { t: 'Fornecimento', d: 'Seleção e entrega dos componentes ou equipamentos adequados ao prazo requerido.' },
+      { t: 'Instalação', d: 'Substituição ou instalação por técnicos certificados, minimizando o tempo de paragem.' },
+      { t: 'Validação', d: 'Testes operacionais para confirmar o correto funcionamento após intervenção.' }
+    ],
+    porque: 'A ARLACO mantém relações privilegiadas com os principais fabricantes e distribuidores de equipamentos para betão. Isso traduz-se em prazos de entrega competitivos, preços justos e acesso a componentes que muitas vezes não se encontram facilmente no mercado nacional.',
+    facts: [{ v: '500+', l: 'Referências em Stock' }, { v: '48h', l: 'Entrega Média' }, { v: '5', l: 'Marcas Parceiras' }, { v: '100%', l: 'Qualidade Garantida' }]
+  },
+  {
+    num: '03',
+    icon: '📦',
+    title: 'Linhas de Ensacagem',
+    desc: 'Projetamos e instalamos linhas de ensacagem para argamassas, cimentos e agregados. As nossas soluções são adaptadas à capacidade de produção e ao tipo de produto de cada cliente, assegurando precisão, higiene e eficiência no processo de embalagem.',
+    list: [
+      'Linhas de ensacagem automáticas e semiautomáticas',
+      'Sistemas de pesagem e controlo de qualidade integrados',
+      'Ensacamento em sacos de papel, polipropileno e big-bag',
+      'Manutenção preventiva e assistência técnica',
+      'Adaptação de linhas existentes para novos produtos'
+    ],
+    processo: [
+      { t: 'Levantamento', d: 'Análise do produto, volumes de produção e espaço disponível para instalação.' },
+      { t: 'Projeto', d: 'Desenho da solução técnica com layout da linha, especificações e orçamento.' },
+      { t: 'Montagem', d: 'Instalação e integração da linha com os sistemas existentes na fábrica.' },
+      { t: 'Calibração', d: 'Ajuste e calibração dos sistemas de pesagem para garantir precisão máxima.' },
+      { t: 'Formação', d: 'Treino da equipa de produção para operação autónoma da linha.' }
+    ],
+    porque: 'A nossa experiência em diferentes tipos de produtos e indústrias permite-nos propor soluções verdadeiramente adaptadas. Não vendemos linhas standard — cada instalação é dimensionada para o produto e as necessidades específicas do cliente.',
+    facts: [{ v: '20+', l: 'Linhas Instaladas' }, { v: '99%', l: 'Precisão Pesagem' }, { v: 'Multi', l: 'Tipos de Saco' }, { v: 'PT', l: 'Cobertura Nacional' }]
+  },
+  {
+    num: '04',
+    icon: '⚖️',
+    title: 'Balança Aditivos',
+    desc: 'Instalamos e calibramos sistemas de pesagem e doseamento de aditivos para centrais de betão e argamassas. A precisão no doseamento é essencial para garantir a qualidade e consistência do produto final, e é nisso que nos especializamos.',
+    list: [
+      'Instalação de balanças e sistemas de doseamento de aditivos líquidos',
+      'Calibração e certificação metrológica',
+      'Integração com sistemas de controlo da central',
+      'Substituição de células de carga e componentes de medição',
+      'Verificação periódica e ajuste de parâmetros'
+    ],
+    processo: [
+      { t: 'Análise', d: 'Verificação do sistema existente e identificação de desvios ou necessidades de melhoria.' },
+      { t: 'Instalação', d: 'Montagem dos equipamentos de pesagem e doseamento com integração no PLC da central.' },
+      { t: 'Calibração', d: 'Calibração rigorosa dos sistemas com rastreabilidade a padrões nacionais.' },
+      { t: 'Manutenção', d: 'Contrato de verificação periódica para garantir a conformidade contínua.' }
+    ],
+    porque: 'Um doseamento incorreto de aditivos pode comprometer a qualidade do betão e gerar perdas significativas. A ARLACO garante sistemas precisos, fiáveis e conformes com as normas em vigor, protegendo a qualidade do produto e a reputação dos nossos clientes.',
+    facts: [{ v: '±0.1%', l: 'Precisão Típica' }, { v: '20+', l: 'Anos de Exp.' }, { v: 'NP EN', l: 'Conformidade' }, { v: '24h', l: 'Assistência' }]
+  },
+  {
+    num: '05',
+    icon: '⚡',
+    title: 'Instalações Elétricas',
+    desc: 'Executamos projetos e instalações elétricas industriais de raiz ou em renovação. A nossa equipa de eletricistas especializados garante instalações seguras, eficientes e em conformidade com a legislação em vigor, tanto em ambiente industrial como em obra.',
+    list: [
+      'Projeto e execução de quadros elétricos industriais',
+      'Instalações de força motriz e iluminação industrial',
+      'Automatismos e controlo de equipamentos (PLC)',
+      'Cablagem e infraestruturas de dados industriais',
+      'Manutenção preventiva e corretiva de instalações elétricas'
+    ],
+    processo: [
+      { t: 'Projeto', d: 'Elaboração do projeto elétrico com dimensionamento e memória descritiva.' },
+      { t: 'Aprovação', d: 'Submissão e aprovação junto das entidades competentes quando aplicável.' },
+      { t: 'Execução', d: 'Realização dos trabalhos por eletricistas certificados com equipamento adequado.' },
+      { t: 'Inspeção', d: 'Verificação e testes de segurança antes da entrada em serviço.' },
+      { t: 'Entrega', d: 'Entrega da instalação com toda a documentação técnica e telas finais.' }
+    ],
+    porque: 'Com eletricistas certificados e vasta experiência em ambiente industrial, a ARLACO executa instalações de forma segura e eficiente. O facto de conhecermos profundamente os equipamentos de betão que instalamos permite-nos integrar as instalações elétricas de forma otimizada.',
+    facts: [{ v: 'CAT II', l: 'Certificação' }, { v: '20+', l: 'Anos de Exp.' }, { v: '100%', l: 'Conformidade Legal' }, { v: 'PT', l: 'Cobertura Nacional' }]
+  }
+];
+
+function openServico(idx) {
+  const s = SERVICOS_DATA[idx];
+  document.getElementById('detail-num').textContent = s.num;
+  document.getElementById('detail-title').textContent = s.title;
+  document.getElementById('detail-desc').textContent = s.desc;
+  document.getElementById('detail-icon').textContent = s.icon;
+
+  // List
+  const ul = document.getElementById('detail-list');
+  ul.innerHTML = s.list.map(l => `<li>${l}</li>`).join('');
+
+  // Steps
+  const steps = document.getElementById('detail-steps');
+  steps.innerHTML = s.processo.map((p, i) => `
+    <div class="process-step">
+      <div class="step-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="step-content">
+        <div class="step-title">${p.t}</div>
+        <div class="step-desc">${p.d}</div>
+      </div>
+    </div>`).join('');
+
+  // Porque
+  document.getElementById('detail-porque').textContent = s.porque;
+
+  // Facts
+  const facts = document.getElementById('detail-facts');
+  facts.innerHTML = s.facts.map(f => `
+    <div class="fact-card">
+      <div class="fact-val">${f.v}</div>
+      <div class="fact-label">${f.l}</div>
+    </div>`).join('');
+
+  // Reset tabs
+  document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.detail-tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.detail-tab')[0].classList.add('active');
+  document.getElementById('dtab-desc').style.display = 'block';
+
+  // Show detail, hide services
+  document.getElementById('servicos').style.display = 'none';
+  const det = document.getElementById('servico-detalhe');
+  det.style.display = 'block';
+  det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeServico() {
+  document.getElementById('servico-detalhe').style.display = 'none';
+  document.getElementById('servicos').style.display = 'block';
+  document.getElementById('servicos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchDetailTab(btn, tabId) {
+  document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.detail-tab-content').forEach(t => t.style.display = 'none');
+  document.getElementById(tabId).style.display = 'block';
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Load saved data on start
+window.addEventListener('DOMContentLoaded', loadFromStorage);
 </script>
 </body>
 </html>
